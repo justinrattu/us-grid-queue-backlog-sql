@@ -1,3 +1,4 @@
+--1. Create table
 CREATE SCHEMA IF NOT EXISTS raw;
 CREATE SCHEMA IF NOT EXISTS staging;
 CREATE SCHEMA IF NOT EXISTS analytics;
@@ -14,12 +15,6 @@ CREATE TABLE IF NOT EXISTS raw.queue_requests (
     q_year TEXT, prop_year TEXT
 );
 
--- 1. Database check
-
-SELECT current_database(), COUNT(*) FROM raw.queue_requests;
-
-SELECT COUNT(*) AS row_count
-FROM raw.queue_requests;
 
 --2. How projects split by each status
 SELECT q_status,
